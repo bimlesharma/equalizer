@@ -4,7 +4,7 @@ import type { PanelPush, WorkerResponse } from "../protocol"
 import { mountPanel, type Placement } from "./panel"
 import { resolvePlacement } from "./placement"
 
-const HOST_ID = "equilizer-root"
+const HOST_ID = "equalizer-root"
 const PLACEMENT_KEY = "placement"
 
 document.getElementById(HOST_ID)?.remove()
@@ -69,7 +69,7 @@ async function request(message: { type: string; profile?: unknown }) {
     panel.update({
       profile: lastProfile,
       capturing: lastCapturing,
-      error: error instanceof Error ? error.message : "Equilizer could not reach the extension.",
+      error: error instanceof Error ? error.message : "Equalizer could not reach the extension.",
     })
   }
 }
@@ -86,7 +86,7 @@ chrome.runtime.onMessage.addListener((message: PanelPush) => {
 
 function keepAlive() {
   try {
-    const port = chrome.runtime.connect({ name: "equilizer" })
+    const port = chrome.runtime.connect({ name: "equalizer" })
     const beat = window.setInterval(() => {
       try {
         port.postMessage("ping")

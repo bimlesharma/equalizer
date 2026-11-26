@@ -4,7 +4,7 @@ import type { OffscreenRequest, PanelPush, PublicState, WorkerRequest, WorkerRes
 const PROFILE_KEY = "profile"
 const CAPTURE_KEY = "capturingTabId"
 const YOUTUBE_PREFIX = "https://www.youtube.com/"
-const GESTURE_HINT = "Click the Equilizer icon in the Chrome toolbar to turn it on for this tab. Pin it from the puzzle-piece menu if the icon is hidden."
+const GESTURE_HINT = "Click the Equalizer icon in the Chrome toolbar to turn it on for this tab. Pin it from the puzzle-piece menu if the icon is hidden."
 
 let capturingTabId: number | null = null
 let lastError: string | null = null
@@ -180,7 +180,7 @@ async function startCapture(tabId: number, streamIdPromise?: Promise<string>): P
 function failureText(error: unknown): string {
   const message = error instanceof Error ? error.message : String(error)
   if (/cannot be captured|chrome pages|restricted url/i.test(message)) {
-    return "Equilizer works on YouTube. Open a video, then click the toolbar icon."
+    return "Equalizer works on YouTube. Open a video, then click the toolbar icon."
   }
   if (/has not been invoked|activeTab permission/i.test(message)) return GESTURE_HINT
   return message
@@ -274,7 +274,7 @@ chrome.runtime.onMessage.addListener((message: WorkerRequest, sender, sendRespon
 })
 
 chrome.runtime.onConnect.addListener((port) => {
-  if (port.name !== "equilizer") return
+  if (port.name !== "equalizer") return
   port.onMessage.addListener(() => {
     void warmOffscreen()
   })

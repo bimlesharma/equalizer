@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Equilizer",
+  "name": "Equalizer",
   "version": "0.1.0",
   "minimum_chrome_version": "116",
   "description": "Equalizer controls on YouTube.",
@@ -11,7 +11,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "Equilizer",
+    "default_title": "Equalizer",
     "default_icon": {
       "16": "icons/16.png",
       "48": "icons/48.png"
